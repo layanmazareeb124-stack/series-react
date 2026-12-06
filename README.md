@@ -1,16 +1,24 @@
-# React + Vite
+# SeriesHub
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SeriesHub is a React app for browsing TV series. You can filter and sort the catalog, save series, and vote for episodes.
 
-Currently, two official plugins are available:
+## How to run
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+## Assignment answers
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. Why did the vote count change in the console but stay at zero on the button?
 
-## Expanding the ESLint configuration
+The click handler updated a local variable, so the console showed the new value. Changing a local variable does not tell React to render the component again. With `useState`, React keeps the vote count between renders, and calling `setVotes` updates the number shown on the button.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 2. What key did I use in `SeriesList`, and why?
+
+I used `item.id` as the key because every series has a unique ID. The ID stays the same when the list is sorted or filtered. An array index can refer to a different series after the order changes, which can cause React to associate a card's state with the wrong series.
+
+### 3. Why did I sort a copy of the array?
+
+The `sort()` method changes the array it runs on. I copied the list with `[...filteredSeries]` before sorting so that the original catalog order stayed intact. If I sorted `series` directly, turning off the sort button would not bring back the original order.
